@@ -1,0 +1,193 @@
+/* ============================================================
+   INFERENCE — Design System
+   Palette : ink navy + warm paper + electric violet + amber
+   Type    : Space Grotesk (display) / Inter (body) / JetBrains Mono (labels)
+   Signature: code-comment eyebrows + Class 6→12 learning-path rail
+   ============================================================ */
+
+:root {
+  /* ---- Color ---- */
+  --ink:        #0E1130;   /* deep indigo-navy base            */
+  --ink-2:      #171B41;   /* raised surface on dark           */
+  --ink-3:      #232A5C;   /* hairline / border on dark        */
+  --paper:      #FAF8F3;   /* warm light background            */
+  --paper-2:    #FFFFFF;   /* card surface on light            */
+  --violet:     #5A47F5;   /* primary brand                    */
+  --violet-2:   #7C6BFF;   /* brighter violet for gradients    */
+  --amber:      #FDB022;   /* accent / conversion / stars      */
+  --amber-2:    #FFC65C;
+  --lilac:      #ECE9FF;   /* soft violet tint surface         */
+
+  --text:       #14173A;   /* near-ink text on light           */
+  --muted:      #5B6079;   /* muted text on light              */
+  --cloud:      #B9BEE6;   /* muted text on dark               */
+  --line:       #E7E3D8;   /* border on light                  */
+
+  /* ---- Type ---- */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Fluid type scale */
+  --fs-eyebrow: 0.78rem;
+  --fs-small:   0.9rem;
+  --fs-body:    1.02rem;
+  --fs-lead:    clamp(1.1rem, 0.9rem + 0.8vw, 1.32rem);
+  --fs-h3:      clamp(1.15rem, 1rem + 0.9vw, 1.45rem);
+  --fs-h2:      clamp(1.9rem, 1.3rem + 2.6vw, 3rem);
+  --fs-h1:      clamp(2.4rem, 1.5rem + 4.2vw, 4.4rem);
+
+  /* ---- Space & shape ---- */
+  --container: 1160px;
+  --gutter: clamp(1.1rem, 5vw, 2.5rem);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
+  --section-y: clamp(4rem, 8vw, 7.5rem);
+
+  --shadow-sm: 0 2px 8px rgba(14, 17, 48, 0.06);
+  --shadow-md: 0 18px 40px -20px rgba(14, 17, 48, 0.28);
+  --shadow-lg: 0 40px 80px -30px rgba(14, 17, 48, 0.45);
+  --shadow-violet: 0 20px 45px -18px rgba(90, 71, 245, 0.55);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.06; letter-spacing: -0.02em; font-weight: 600; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--ink); color: #fff; padding: 10px 16px;
+  border-radius: 10px; transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Layout ---------- */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+.section-dark { background: var(--ink); color: #fff; }
+.section-tint { background: linear-gradient(180deg, var(--lilac), var(--paper)); }
+
+.stack-sm > * + * { margin-top: 0.6rem; }
+.center { text-align: center; }
+.mx-auto { margin-inline: auto; }
+.measure { max-width: 46ch; }
+.measure-wide { max-width: 60ch; }
+
+/* ---------- Eyebrow (signature code-comment) ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+}
+.eyebrow::before { content: "//"; color: var(--amber); font-weight: 600; }
+.section-dark .eyebrow { color: var(--amber-2); }
+.section-dark .eyebrow::before { color: var(--violet-2); }
+
+/* ---------- Section heading block ---------- */
+.head { max-width: 640px; }
+.head.center { margin-inline: auto; }
+.head h2 { font-size: var(--fs-h2); margin-top: 0.7rem; }
+.head p { margin-top: 0.9rem; color: var(--muted); font-size: var(--fs-lead); }
+.section-dark .head p { color: var(--cloud); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--violet);
+  --btn-fg: #fff;
+  display: inline-flex; align-items: center; gap: 0.6ch;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.98rem;
+  padding: 0.85em 1.35em; border-radius: 999px; border: 1.5px solid transparent;
+  background: var(--btn-bg); color: var(--btn-fg);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s var(--ease);
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn .arw { transition: transform .25s var(--ease); }
+.btn:hover .arw { transform: translateX(3px); }
+
+.btn-primary { background: linear-gradient(120deg, var(--violet), var(--violet-2)); box-shadow: var(--shadow-violet); }
+.btn-accent  { background: linear-gradient(120deg, var(--amber), var(--amber-2)); color: #3a2a02; box-shadow: 0 18px 40px -18px rgba(253,176,34,0.7); }
+.btn-ghost   { background: transparent; color: var(--violet); border-color: color-mix(in srgb, var(--violet) 35%, transparent); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--violet) 8%, transparent); }
+.section-dark .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.28); }
+.section-dark .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+/* ---------- Pills / chips ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.55ch;
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500;
+  padding: 0.45em 0.9em; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+  color: #fff; backdrop-filter: blur(6px);
+}
+.pill-light { background: var(--paper-2); border: 1px solid var(--line); color: var(--violet); box-shadow: var(--shadow-sm); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(1.3rem, 3vw, 1.9rem);
+  box-shadow: var(--shadow-sm);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  height: 100%;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--violet) 30%, var(--line)); }
+
+.grid { display: grid; gap: clamp(1rem, 2.5vw, 1.6rem); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ---------- Icon tile ---------- */
+.icon-tile {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--lilac), #fff);
+  border: 1px solid var(--line); color: var(--violet);
+  box-shadow: var(--shadow-sm);
+}
+.icon-tile svg { width: 26px; height: 26px; }
+
+/* ---------- Reveal animation ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+.reveal[data-delay="4"] { transition-delay: .32s; }
+.reveal[data-delay="5"] { transition-delay: .40s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .btn:hover, .card:hover { transform: none; }
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // Safety net for GitHub Pages: send any unknown path back to the app.
+      // (With HashRouter this is rarely hit, but it guarantees no dead ends.)
+      var base = location.pathname.split('/').slice(0, -1).join('/') || '/'
+      location.replace(base + '/#' + '/')
+    </script>
+  </head>
+  <body>Redirecting…</body>
+</html>
